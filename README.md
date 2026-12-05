@@ -6,7 +6,7 @@ Primary focus of the project was backend development, API design, authentication
 The application allows users to manage lessons and vocabulary, practice words using a learning-phase system, and track learning statistics.
 
 ## Live Demo
-http://167.233.69.139:8081/
+https://vokabeltrainer.karollusvik.de
 ---
 
 ## Key Concepts
