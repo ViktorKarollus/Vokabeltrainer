@@ -1,125 +1,107 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Üben · Vokabeltrainer</title>
+    <link rel="stylesheet" href="/static/css/style.css">
     <script type="module" src="/static/js/practice.js"></script>
-    <link rel="stylesheet" href="/static/css/practicestyle.css">
-    <title>Practice</title>
 </head>
 <body>
-<nav class="navbar">
-
-        <div class="logo">
-            VokabelTrainer
+    <header class="site-header">
+        <div class="shell header-layout">
+            <a class="brand" href="/dashboard">
+                <span class="brand-mark" aria-hidden="true"></span>
+                Vokabeltrainer
+            </a>
+            <nav class="site-nav" aria-label="Hauptnavigation">
+                <a href="/practice" aria-current="page">Üben</a>
+                <a href="/dashboard">Übersicht</a>
+                <a href="/stats">Statistik</a>
+            </nav>
         </div>
+    </header>
+    <main class="shell main-content">
+        <header class="page-heading">
+            <h1>Vokabeln üben</h1>
+            <p>Starte mit der Beispielrunde oder lade eine eigene Lektion.</p>
+        </header>
 
-        <div class="nav-links">
+        <div class="content-grid">
+            <section id="training" class="panel practice-panel" aria-labelledby="practice-title" tabindex="-1">
+                <header class="panel-header session-header">
+                    <div class="section-title">
+                        <span class="section-icon icon-cards" aria-hidden="true"></span>
+                        <div>
+                            <h2 id="practice-title">Übungssession</h2>
+                            <p id="practice-language" class="muted" hidden></p>
+                        </div>
+                    </div>
+                    <span id="session-type" class="tag" hidden></span>
+                </header>
 
-            <button id="dashboard-btn" class="nav-btn">
-                Dashboard
-            </button>
+                <div id="practice-progress" class="session-progress" hidden>
+                    <span id="progress-text"></span>
+                    <progress id="progress-bar" aria-label="Abgeschlossene Karten" value="0" max="1"></progress>
+                </div>
 
-            <button id="stats-btn" class="nav-btn">
-                Stats
-            </button>
+                <div id="practice-state" class="practice-state">
+                    <p id="practice-state-text" role="status">Übung wird geladen …</p>
+                    <button id="start-practice" type="button" class="button button-primary" hidden>Übung starten</button>
+                </div>
 
-            <button id="practice-btn" class="nav-btn active">
-                Üben
-            </button>
-
-        </div>
-
-    </nav>
-
-    <main class="main-content">
-
-        <div class="practice-layout">
-
-            <!-- PRACTICE CARD -->
-
-            <section class="practice-card">
-
-                <h1>Üben</h1>
-
-                <p class="welcome-text">
-                    Lernen mit
-                    <span id="username-placeholder"></span>
-                </p>
-
-                <button id="start-practice" class="primary-btn">
-                    Übung starten
-                </button>
-
-                <form id="practice-form">
-
-                    <div class="vocab-box">
-                        <span id="vocab-placeholder"></span>
+                <form id="practice-form" hidden>
+                    <div class="flashcard">
+                        <span class="flashcard-label">Deutsches Wort</span>
+                        <span id="vocab-placeholder" class="flashcard-word" aria-live="polite"></span>
                     </div>
 
-                    <input
-                        type="text"
-                        id="vocab-solution"
-                        placeholder="Deine Antwort..."
-                        required
-                    >
-
-                    <button type="submit" class="primary-btn">
-                        Antwort prüfen
-                    </button>
-
-                    <p id="feedback" class="feedback-text"></p>
-
-                    <p id="correct-answer" class="correct-answer"></p>
-
-
-                </form>
- <form id="clear-lesson">
-
-                    <button type="submit" class="danger-btn">
-                        Lektion leeren
-                    </button>
-
-                </form>
-            </section>
-
-            <!-- LESSON MANAGEMENT -->
-
-            <section class="lesson-card">
-
-                <h2>Neue Lektion hinzufügen</h2>
-
-                <form id="add-lesson-form">
-
-                    <input
-                        type="text"
-                        id="lesson-name"
-                        placeholder="Lektionsname"
-                        required
-                    >
-
-                    <button type="submit" class="primary-btn">
-                        Lektion hinzufügen
-                    </button>
-
+                    <div class="field answer-field">
+                        <label for="vocab-solution">Deine Übersetzung</label>
+                        <div class="answer-row">
+                            <input type="text" id="vocab-solution" name="answer" placeholder="Antwort eingeben" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" required>
+                            <button type="submit" class="button button-primary">Antwort prüfen <span aria-hidden="true">→</span></button>
+                        </div>
+                    </div>
                 </form>
 
+                <p id="feedback" class="message feedback" role="status"></p>
 
+                <footer id="session-actions" class="session-actions" hidden>
+                    <p class="muted">Falsch beantwortete Vokabeln werden wiederholt.</p>
+                    <button id="restart-practice" type="button" class="button button-text">Neu starten</button>
+                    <button id="clear-lesson" type="button" class="button button-text">Übungsliste leeren</button>
+                    <button id="load-example" type="button" class="button button-text" hidden>Beispielrunde laden</button>
+                </footer>
             </section>
 
-            <!-- LESSON LIST -->
+            <aside class="panel lessons-panel" aria-labelledby="lessons-title">
+                <header class="panel-header section-title">
+                    <span class="section-icon icon-folder" aria-hidden="true"></span>
+                    <div>
+                        <h2 id="lessons-title">Meine Lektionen</h2>
+                        <p class="muted">Eigene Wörter zum Üben laden</p>
+                    </div>
+                </header>
+                <div class="lessons-body">
+                    <p id="lessons-empty" class="empty-note" role="status">Lektionen werden geladen …</p>
+                    <ul id="lessons-list" class="item-list"></ul>
+                    <p id="lessons-feedback" class="message" role="status"></p>
+                    <a id="back-to-training" class="text-link" href="#training" hidden>Zur Übung <span aria-hidden="true">↑</span></a>
+                </div>
 
-            <section class="lesson-list-card">
-
-                <h2>Lektionen</h2>
-
-                <ul id="lessons-list"></ul>
-
-            </section>
-
+                <details class="lesson-create">
+                    <summary>Neue Lektion</summary>
+                    <form id="add-lesson-form" class="field-stack">
+                        <div class="field">
+                            <label for="lesson-name">Lektionsname</label>
+                            <input type="text" id="lesson-name" name="lesson" placeholder="z. B. Reisen" required>
+                        </div>
+                        <button type="submit" class="button button-primary">Lektion erstellen</button>
+                    </form>
+                </details>
+            </aside>
         </div>
-
     </main>
-
 </body>
 </html>

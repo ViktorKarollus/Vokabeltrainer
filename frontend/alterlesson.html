@@ -1,118 +1,75 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lektion bearbeiten · Vokabeltrainer</title>
+    <link rel="stylesheet" href="/static/css/style.css">
     <script type="module" src="/static/js/alterlessonpage.js"></script>
-    <link rel="stylesheet" href="/static/css/alterlessonstyle.css">
-    <title>Alter lesson</title>
 </head>
 <body>
- <nav class="navbar">
-
-        <div class="logo">
-            VokabelTrainer
+    <header class="site-header">
+        <div class="shell header-layout">
+            <a class="brand" href="/dashboard">
+                <span class="brand-mark" aria-hidden="true"></span>
+                Vokabeltrainer
+            </a>
+            <nav class="site-nav" aria-label="Hauptnavigation">
+                <a href="/practice" aria-current="location">Üben</a>
+                <a href="/dashboard">Übersicht</a>
+                <a href="/stats">Statistik</a>
+            </nav>
         </div>
+    </header>
+    <main class="shell main-content">
+        <header class="page-heading heading-with-action">
+            <div>
+                <a class="text-link back-link" href="/practice"><span aria-hidden="true">←</span> Zurück zu den Lektionen</a>
+                <h1 id="lesson-title">Lektion bearbeiten</h1>
+            </div>
+            <button type="button" id="delete-lesson" class="button button-danger">Lektion löschen</button>
+        </header>
 
-        <div class="nav-links">
-
-            <button id="dashboard-btn" class="nav-btn">
-                Dashboard
-            </button>
-
-            <button id="stats-btn" class="nav-btn">
-                Stats
-            </button>
-
-            <button id="practice-btn" class="nav-btn active">
-                Üben
-            </button>
-
-        </div>
-
-    </nav>
-
-    <main class="main-content">
-
-        <div class="lesson-layout">
-
-            <!-- HEADER -->
-
-            <section class="lesson-header-card">
-
-                <h1 id="lesson-title"></h1>
-
-                <p class="welcome-text">
-                    Bearbeitet von
-                    <span id="username-placeholder"></span>
-                </p>
-
-                <button id="delete-lesson" class="danger-btn">
-                     Lektion löschen
-                </button>
-
-            </section>
-
-            <!-- ADD VOCAB -->
-
-            <section class="lesson-card">
-
-                <h2>Vokabel hinzufügen</h2>
-
-                <form id="add-vocab">
-
-                    <input
-                        type="text"
-                        id="vocab-native"
-                        placeholder="Deutsches Wort"
-                        required
-                    >
-
-                    <input
-                        type="text"
-                        id="vocab-foreign"
-                        placeholder="Fremdsprachiges Wort"
-                        required
-                    >
-
-                    <button type="submit" class="primary-btn">
-                        Vokabel hinzufügen
-                    </button>
-
-                </form>
-
-            </section>
-
-            <!-- CSV UPLOAD -->
-
-            <section class="lesson-card">
-
-                <h2>Vokabeln importieren</h2>
-
-                <div class="upload-container">
-
-                    <input type="file" id="csvFile">
-
-                    <button id="uploadBtn" class="secondary-btn">
-                        Upload CSV
-                    </button>
-
+        <div class="content-grid">
+            <section class="panel" aria-labelledby="vocab-title">
+                <header class="panel-header section-title">
+                    <span class="section-icon icon-cards" aria-hidden="true"></span>
+                    <h2 id="vocab-title">Vokabelliste</h2>
+                </header>
+                <div class="panel-body">
+                    <p id="vocab-empty" class="empty-note" role="status">Vokabeln werden geladen …</p>
+                    <ul id="vocab-list" class="item-list"></ul>
                 </div>
-
             </section>
 
-            <!-- VOCAB LIST -->
-
-            <section class="lesson-card">
-
-                <h2>Vokabelliste</h2>
-
-                <ul id="vocab-list"></ul>
-
+            <section class="panel" aria-labelledby="add-vocab-title">
+                <header class="panel-header">
+                    <h2 id="add-vocab-title">Vokabel hinzufügen</h2>
+                </header>
+                <form id="add-vocab" class="panel-body field-stack">
+                    <div class="field">
+                        <label for="vocab-native">Deutsch</label>
+                        <input type="text" id="vocab-native" placeholder="z. B. Haus" required>
+                    </div>
+                    <div class="field">
+                        <label for="vocab-foreign">Fremdsprache</label>
+                        <input type="text" id="vocab-foreign" placeholder="z. B. house" required>
+                    </div>
+                    <button type="submit" class="button button-primary">Vokabel hinzufügen</button>
+                </form>
+                <details class="lesson-create">
+                    <summary>Vokabeln aus CSV importieren</summary>
+                    <div class="field-stack">
+                        <div class="field">
+                            <label for="csvFile">CSV-Datei</label>
+                            <input type="file" id="csvFile" aria-describedby="csv-hint">
+                        </div>
+                        <p id="csv-hint" class="muted">Eine Vokabel pro Zeile, zum Beispiel <code>house,Haus</code>.</p>
+                        <button type="button" id="uploadBtn" class="button button-secondary">CSV importieren</button>
+                    </div>
+                </details>
             </section>
-
         </div>
-
     </main>
 </body>
 </html>

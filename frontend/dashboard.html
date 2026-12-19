@@ -1,69 +1,51 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/static/css/dashboardstyle.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Übersicht · Vokabeltrainer</title>
+    <link rel="stylesheet" href="/static/css/style.css">
     <script type="module" src="/static/js/dashboard.js"></script>
-    <title>Document</title>
 </head>
 <body>
-     <nav class="navbar">
-
-        <div class="logo">
-            VokabelTrainer
+    <header class="site-header">
+        <div class="shell header-layout">
+            <a class="brand" href="/dashboard">
+                <span class="brand-mark" aria-hidden="true"></span>
+                Vokabeltrainer
+            </a>
+            <nav class="site-nav" aria-label="Hauptnavigation">
+                <a href="/practice">Üben</a>
+                <a href="/dashboard" aria-current="page">Übersicht</a>
+                <a href="/stats">Statistik</a>
+            </nav>
         </div>
-
-        <div class="nav-links">
-
-            <button id="dashboard-btn" class="nav-btn active">
-                Dashboard
-            </button>
-
-            <button id="stats-btn" class="nav-btn">
-                Stats
-            </button>
-
-            <button id="practice-btn" class="nav-btn">
-                Üben
-            </button>
-
-        </div>
-
-    </nav>
-
-    <main class="main-content">
-
-        <div class="dashboard-card">
-
-            <h1>Dashboard</h1>
-
-            <p class="welcome-text">
-                Willkommen zurück,
-                <span id="username-placeholder"></span>
-            </p>
-
-            <div class="dashboard-box">
-
-                <h2>Bereit zu lernen?</h2>
-
-                <p>
-                    Starte deine nächste Session und verbessere deine Vokabelkenntnisse.
-                </p>
-
+    </header>
+    <main class="shell main-content">
+        <header class="page-heading heading-with-action">
+            <div>
+                <h1>Übersicht</h1>
+                <p>Willkommen zurück, <span id="username-placeholder"></span>.</p>
             </div>
-
             <form id="logout-form">
-
-                <button type="submit" class="logout-btn">
-                    Logout
-                </button>
-
+                <button type="submit" class="button button-secondary">Abmelden</button>
             </form>
+        </header>
 
-        </div>
+        <section class="panel dashboard-hero">
+            <span class="section-icon icon-cards" aria-hidden="true"></span>
+            <h2>Zeit für eine Vokabelrunde</h2>
+            <p>Übe mit fünf einfachen englischen Wörtern oder wähle eine eigene Lektion.</p>
+            <a class="button button-primary" href="/practice">Zur Übung <span aria-hidden="true">→</span></a>
+        </section>
 
+        <a class="panel dashboard-link" href="/stats">
+            <div>
+                <h2>Lernfortschritt</h2>
+                <p class="muted">Sieh dir die Lernphasen deiner Vokabeln an.</p>
+            </div>
+            <span aria-hidden="true">→</span>
+        </a>
     </main>
-
 </body>
 </html>

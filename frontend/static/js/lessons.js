@@ -1,103 +1,125 @@
-import {checkAuth} from "./auth.js";
-import {loadVocabsOfLesson} from "./vocab.js";
-import {makePracticeList} from "./practicelogic.js";
-const API_BASE_URL = window.location.origin;
-/**
-  Initializes the lesson page by registering event handlers
-  and loading all available lessons.
- */
+import { checkAuth } from "./auth.js";
+import { loadVocabsOfLesson } from "./vocab.js";
+import { makePracticeList } from "./practicelogic.js";
+
 export function initLessons() {
-const addLessonForm = document.getElementById('add-lesson-form');
-if (addLessonForm) {
-addLessonForm.addEventListener("submit", handleAddLesson);
-console.log("Klick erkannt");
+    document.getElementById("add-lesson-form").addEventListener("submit", addLesson);
+    loadLessons();
 }
-loadLessons();
+
+function showLessonFeedback(text, tone = "", showTrainingLink = false) {
+    const feedback = document.getElementById("lessons-feedback");
+    feedback.textContent = text;
+    feedback.dataset.tone = tone;
+    document.getElementById("back-to-training").hidden = !showTrainingLink;
 }
-/*add a lesson to the backend and calls loadLessons
-*/
-async function handleAddLesson(e) {
-e.preventDefault();
-const user= await checkAuth();
-console.log("User:", user);
-if(!user)return;
-const username=user.username;
-const newLesson=document.getElementById("lesson-name").value;
-console.log("Fetch startet");
-const response= await fetch (`${API_BASE_URL}/api/users/${username}/lessons`,{
-    method:"POST",
-    headers: { "Content-Type": "application/json" },
-    credentials:"include",
-    body: JSON.stringify({lesson_name: newLesson})
-});
-if(response.ok){
-document.getElementById("lesson-name").value="";
-loadLessons();
-}else{
-alert("error adding lesson");
-}
-}
-/*
-  Loads all lessons of the current user and renders them
- in the lesson list. Each lesson receives an "Alter" button
-  for editing and an "Add" button for adding its vocabulary
-  to the practice list.
- */
-async function loadLessons() {
-    const user= await checkAuth();
-    console.log("Userload:", user);
-    if(!user)return;
-const username=user.username;
-const response= await fetch (`${API_BASE_URL}/api/users/${username}/lessons`,{
-    credentials:"include"
-});
-console.log("Status:", response.status);
-if(!response.ok){
-console.error("Failed to load lessons");
-    return;
-}
-const lessons= await response.json();
-const list=document.getElementById("lessons-list");
-list.innerHTML="";
- lessons.forEach(lesson => {
-    const li = document.createElement("li");
-    li.textContent = lesson.lesson_name;
-    const button=document.createElement("button");
-    button.textContent="Ändern";
-    button.style.marginLeft = "10px";
-    const addbutton=document.createElement("button");
-    addbutton.textContent="Hinzufügen";
-    addbutton.style.marginRight = "30px";
-      addbutton.addEventListener("click", async () => {
-      localStorage.setItem("lessonName", lesson.lesson_name);
-   const vocabListForPractice= await loadVocabsOfLesson(lesson.lesson_name);
-  makePracticeList(vocabListForPractice);
-});
-    button.addEventListener("click", () => {
-      localStorage.setItem("lessonName", lesson.lesson_name);
-    window.location.href = `${API_BASE_URL}/alterlesson`;
-});
-    li.appendChild(button);
-    li.appendChild(addbutton);
-    list.appendChild(li);
-  });
-}
-/* deletes a lesson and redirects to the practice page
-*/
-export async function deleteLesson(){
-    const deleteButton = document.getElementById("delete-lesson");
-  if (deleteButton) {
-    const user= await checkAuth();
-    if(!user)return;
-    const username=user.username;
-    const lesson_name=localStorage.getItem("lessonName");
-    deleteButton.addEventListener("click",async () => {
-      const response= await fetch (`${API_BASE_URL}/api/users/${username}/lessons/${lesson_name}`,{
-    method:"DELETE",
-    credentials:"include"
-    
-});
-      window.location.href = `${API_BASE_URL}/practice`;
+
+async function addLesson(event) {
+    event.preventDefault();
+    const user = await checkAuth();
+    if (!user) return;
+
+    const lessonInput = document.getElementById("lesson-name");
+    const response = await fetch(`/api/users/${user.username}/lessons`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ lesson_name: lessonInput.value }),
     });
-  }
+
+    if (response.ok) {
+        lessonInput.value = "";
+        showLessonFeedback("Lektion erstellt. Unter „Bearbeiten“ kannst du Vokabeln hinzufügen.");
+        loadLessons();
+    } else {
+        showLessonFeedback("Die Lektion konnte nicht erstellt werden.", "error");
+    }
+}
+
+async function loadLessons() {
+    const user = await checkAuth();
+    if (!user) return;
+
+    const response = await fetch(`/api/users/${user.username}/lessons`, {
+        credentials: "include",
+    });
+    const empty = document.getElementById("lessons-empty");
+    if (!response.ok) {
+        empty.hidden = false;
+        empty.textContent = "Die Lektionen konnten nicht geladen werden.";
+        return;
+    }
+
+    const lessons = await response.json();
+    const list = document.getElementById("lessons-list");
+    empty.hidden = lessons.length > 0;
+    empty.textContent = "Du hast noch keine eigenen Lektionen.";
+    list.replaceChildren(...lessons.map(createLessonRow));
+}
+
+function createLessonRow(lesson) {
+    const item = document.createElement("li");
+    const title = document.createElement("span");
+    title.className = "item-title";
+    title.textContent = lesson.lesson_name;
+
+    const actions = document.createElement("div");
+    actions.className = "item-actions";
+
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "button button-text";
+    edit.textContent = "Bearbeiten";
+    edit.setAttribute("aria-label", `Lektion ${lesson.lesson_name} bearbeiten`);
+    edit.addEventListener("click", () => {
+        localStorage.setItem("lessonName", lesson.lesson_name);
+        window.location.href = "/alterlesson";
+    });
+
+    const load = document.createElement("button");
+    load.type = "button";
+    load.className = "button button-secondary";
+    load.textContent = "Laden";
+    load.setAttribute("aria-label", `Lektion ${lesson.lesson_name} zum Üben laden`);
+    load.addEventListener("click", async () => {
+        load.disabled = true;
+        try {
+            localStorage.setItem("lessonName", lesson.lesson_name);
+            const vocabulary = await loadVocabsOfLesson(lesson.lesson_name);
+            if (!vocabulary) {
+                showLessonFeedback("Die Vokabeln konnten nicht geladen werden.", "error");
+            } else if (vocabulary.length === 0) {
+                showLessonFeedback("Diese Lektion enthält noch keine Vokabeln.");
+            } else {
+                const count = makePracticeList(vocabulary);
+                const message = count === 0
+                    ? "Diese Vokabeln sind bereits in der Übung."
+                    : count === 1 ? "1 Vokabel geladen." : `${count} Vokabeln geladen.`;
+                showLessonFeedback(message, "", true);
+            }
+        } catch {
+            showLessonFeedback("Die Vokabeln konnten nicht geladen werden.", "error");
+        } finally {
+            load.disabled = false;
+        }
+    });
+
+    actions.append(edit, load);
+    item.append(title, actions);
+    return item;
+}
+
+export async function deleteLesson() {
+    const deleteButton = document.getElementById("delete-lesson");
+    const user = await checkAuth();
+    if (!user) return;
+
+    const lessonName = localStorage.getItem("lessonName");
+    deleteButton.addEventListener("click", async () => {
+        await fetch(`/api/users/${user.username}/lessons/${lessonName}`, {
+            method: "DELETE",
+            credentials: "include",
+        });
+        window.location.href = "/practice";
+    });
 }

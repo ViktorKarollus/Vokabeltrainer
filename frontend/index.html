@@ -1,43 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="/static/css/style.css">
-  <script src="/static/js/login.js"></script>
-  <title>Login</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Anmelden · Vokabeltrainer</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script type="module" src="/static/js/login.js"></script>
 </head>
 <body>
-
- <div class="container">
-    <div class="card">
-
-      <h1>Willkommen</h1>
-      <p class="subtitle">Melde dich bei deinem Vokabeltrainer an</p>
-
-      <form id="login-form">
-
-        <div class="input-group">
-          <label for="username">Benutzername</label>
-          <input type="text" id="username" required>
+    <main class="auth-shell shell">
+        <div class="brand">
+            <span class="brand-mark" aria-hidden="true"></span>
+            Vokabeltrainer
         </div>
-
-        <div class="input-group">
-          <label for="password">Passwort</label>
-          <input type="password" id="password" required>
-        </div>
-
-        <button type="submit" class="primary-btn">
-          Login
-        </button>
-
-      </form>
-
-      <button id="register-button" class="secondary-btn">
-        Registrieren
-      </button>
-
-    </div>
-  </div>
+        <section class="panel auth-panel" aria-labelledby="auth-title">
+            <div class="page-heading">
+                <h1 id="auth-title">Willkommen zurück</h1>
+                <p>Melde dich an und starte direkt mit einer kurzen Vokabelrunde.</p>
+            </div>
+            <form id="login-form" class="field-stack">
+                <div class="field">
+                    <label for="username">Benutzername</label>
+                    <input type="text" id="username" name="username" autocomplete="username" required>
+                </div>
+                <div class="field">
+                    <label for="password">Passwort</label>
+                    <input type="password" id="password" name="password" autocomplete="current-password" required>
+                </div>
+                <p id="auth-message" class="message" role="status"></p>
+                <button class="button button-primary" type="submit">Anmelden</button>
+            </form>
+            <p class="auth-footer">Neu hier? <a href="/register">Konto erstellen</a></p>
+        </section>
+    </main>
 </body>
 </html>
