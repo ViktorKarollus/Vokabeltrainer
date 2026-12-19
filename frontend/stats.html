@@ -1,42 +1,53 @@
-<!doctype html>
-<html lang="de">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Statistik · Vokabeltrainer</title>
-    <link rel="stylesheet" href="/static/css/style.css">
-    <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script type="module" src="/static/js/stats.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+     <link rel="stylesheet" href="/static/css/statsstyle.css">
+    <title>Stats</title>
 </head>
-<body>
-    <header class="site-header">
-        <div class="shell header-layout">
-            <a class="brand" href="/dashboard">
-                <span class="brand-mark" aria-hidden="true"></span>
-                Vokabeltrainer
-            </a>
-            <nav class="site-nav" aria-label="Hauptnavigation">
-                <a href="/practice">Üben</a>
-                <a href="/dashboard">Übersicht</a>
-                <a href="/stats" aria-current="page">Statistik</a>
-            </nav>
+    <nav class="navbar">
+
+        <div class="logo">
+            VokabelTrainer
         </div>
-    </header>
-    <main class="shell main-content">
-        <header class="page-heading">
-            <h1>Lernstatistik</h1>
-            <p>Lernfortschritt von <span id="username-placeholder"></span></p>
-        </header>
-        <section class="panel" aria-labelledby="chart-title">
-            <header class="panel-header">
-                <h2 id="chart-title">Vokabeln pro Lernphase</h2>
-            </header>
-            <div class="panel-body">
-                <div class="chart-container">
-                    <canvas id="phaseChart" role="img" aria-label="Anzahl der Vokabeln pro Lernphase"></canvas>
-                </div>
+
+        <div class="nav-links">
+
+            <button id="dashboard-btn" class="nav-btn">
+                Dashboard
+            </button>
+
+            <button id="stats-btn" class="nav-btn active">
+                Stats
+            </button>
+
+            <button id="practice-btn" class="nav-btn">
+                Üben
+            </button>
+
+        </div>
+
+    </nav>
+
+    <main class="main-content">
+
+        <div class="stats-card">
+
+            <h1>Statistiken</h1>
+
+            <p class="welcome-text">
+                Lernfortschritt von
+                <span id="username-placeholder"></span>
+            </p>
+
+            <div class="chart-container">
+                <canvas id="phaseChart"></canvas>
             </div>
-        </section>
+
+        </div>
+
     </main>
-</body>
 </html>

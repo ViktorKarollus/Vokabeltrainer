@@ -1,37 +1,42 @@
-<!doctype html>
-<html lang="de">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Registrieren · Vokabeltrainer</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/static/js/register.js"></script>
     <link rel="stylesheet" href="/static/css/style.css">
-    <script type="module" src="/static/js/register.js"></script>
+    <title>Registrieren</title>
 </head>
 <body>
-    <main class="auth-shell shell">
-        <div class="brand">
-            <span class="brand-mark" aria-hidden="true"></span>
-            Vokabeltrainer
-        </div>
-        <section class="panel auth-panel" aria-labelledby="auth-title">
-            <div class="page-heading">
-                <h1 id="auth-title">Konto erstellen</h1>
-                <p>Nach der Registrierung wartet deine erste Vokabelrunde.</p>
-            </div>
-            <form id="register-form" class="field-stack">
-                <div class="field">
+<div class="container">
+        <div class="card">
+
+            <h1>Registrieren</h1>
+            <p class="subtitle">Erstelle deinen Account</p>
+
+            <form id="register-form">
+
+                <div class="input-group">
                     <label for="username">Benutzername</label>
-                    <input type="text" id="username" name="username" autocomplete="username" required>
+                    <input type="text" id="username" name="username" required>
                 </div>
-                <div class="field">
+
+                <div class="input-group">
                     <label for="password">Passwort</label>
-                    <input type="password" id="password" name="password" autocomplete="new-password" required>
+                    <input type="password" id="password" name="password" required>
                 </div>
-                <p id="auth-message" class="message" role="status"></p>
-                <button class="button button-primary" type="submit">Registrieren</button>
+
+                <button type="submit" class="primary-btn">
+                    Registrieren
+                </button>
+
             </form>
-            <p class="auth-footer">Schon registriert? <a href="/index">Anmelden</a></p>
-        </section>
-    </main>
+
+            <button id="back-to-login" class="secondary-btn">
+                Zurück zum Login
+            </button>
+
+        </div>
+    </div>
 </body>
 </html>

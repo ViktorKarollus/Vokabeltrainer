@@ -34,7 +34,7 @@ document.getElementById("vocab-native").value="";
 document.getElementById("vocab-foreign").value="";
 loadVocab();
 }else{
-alert("Die Vokabel konnte nicht hinzugefügt werden.");
+alert("error adding Vocab");
 }
 }
 /**
@@ -50,37 +50,24 @@ const response= await fetch (`${API_BASE_URL}/api/users/${username}/lessons/${le
     credentials:"include"
 });
 if(!response.ok){
-const empty = document.getElementById("vocab-empty");
-empty.hidden = false;
-empty.textContent = "Die Vokabeln konnten nicht geladen werden.";
+console.error("Failed to load lessons");
     return;
 }
 const vocabs= await response.json();
 const list=document.getElementById("vocab-list");
-const empty = document.getElementById("vocab-empty");
-empty.hidden = vocabs.length > 0;
-empty.textContent = "Diese Lektion enthält noch keine Vokabeln.";
-list.replaceChildren();
+list.innerHTML="";
 vocabs.forEach(vocab => {
-    const item = document.createElement("li");
-    const words = document.createElement("span");
-    words.className = "item-title";
-    words.textContent = vocab.word_foreign;
-    const translation = document.createElement("span");
-    translation.className = "item-subtitle";
-    translation.textContent = vocab.word_native;
-    words.appendChild(translation);
-
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "button button-danger";
-    button.textContent = "Löschen";
-    button.setAttribute("aria-label", `Vokabel ${vocab.word_foreign} löschen`);
-    button.addEventListener("click", async () => {
-        await deleteVocab(vocab.word_foreign);
+const li = document.createElement("li");
+    li.textContent = vocab.word_foreign;
+    const button=document.createElement("button");
+    button.textContent="Löschen";
+    button.style.marginLeft = "10px";
+    button.id="delete-button";
+    button.addEventListener("click",async () => {
+     await deleteVocab(vocab.word_foreign);
     });
-    item.append(words, button);
-    list.appendChild(item);
+    li.appendChild(button);
+    list.appendChild(li);
 });
 }
 async function deleteVocab(word_foreign){
