@@ -1,3 +1,24 @@
+/* Shared design for all pages. The other stylesheets import this file. */
+:root {
+    color-scheme: light;
+    --page: #eef1f6;
+    --surface: #ffffff;
+    --field: #f7f9fc;
+    --ink: #18233a;
+    --ink-soft: #55617a;
+    --line: #d5dce8;
+    --field-line: #8390a8;
+    --accent: #2348a8;
+    --accent-dark: #1a3782;
+    --accent-soft: #e6ecfa;
+    --danger: #b3261e;
+    --danger-soft: #fceceb;
+    --success: #1b6e43;
+    --success-soft: #e5f4ec;
+    --radius: 8px;
+    --shadow: 0 1px 2px rgba(24, 35, 58, 0.06), 0 6px 20px rgba(24, 35, 58, 0.05);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -5,125 +26,317 @@
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: linear-gradient(135deg, #141e30, #243b55);
     min-height: 100vh;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    color: white;
-}
-
-.container {
-    width: 100%;
-    max-width: 420px;
-    padding: 20px;
-}
-
-.card {
-    background: rgba(255, 255, 255, 0.08);
-
-    backdrop-filter: blur(12px);
-
-    border: 1px solid rgba(255, 255, 255, 0.1);
-
-    border-radius: 20px;
-
-    padding: 40px;
-
-    box-shadow:
-        0 8px 32px rgba(0, 0, 0, 0.3);
+    background: var(--page);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
 }
 
 h1 {
-    font-size: 2rem;
-    margin-bottom: 10px;
-    text-align: center;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    overflow-wrap: anywhere;
 }
 
-.subtitle {
-    text-align: center;
-    color: #cfcfcf;
-    margin-bottom: 30px;
+h2 {
+    font-size: 1.125rem;
+    line-height: 1.3;
 }
 
-.input-group {
-    margin-bottom: 20px;
+.subtitle,
+.welcome-text {
+    margin-top: 4px;
+    color: var(--ink-soft);
 }
+
+.welcome-text span {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+/* Forms */
 
 label {
     display: block;
-    margin-bottom: 8px;
-    font-size: 0.95rem;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
 }
 
 input {
     width: 100%;
-    padding: 14px;
-
-    border: none;
-    border-radius: 12px;
-
-    background: rgba(255, 255, 255, 0.12);
-
-    color: white;
-
-    font-size: 1rem;
-
-    transition: 0.2s ease;
-}
-
-input:focus {
-    outline: none;
-
-    background: rgba(255, 255, 255, 0.18);
-
-    box-shadow:
-        0 0 0 2px #4da3ff;
-}
-
-button {
-    width: 100%;
-    padding: 14px;
-
-    border: none;
-    border-radius: 12px;
-
-    font-size: 1rem;
-    cursor: pointer;
-
-    transition: 0.2s ease;
-}
-
-.primary-btn {
-    background: #4da3ff;
-    color: white;
-    margin-top: 10px;
-}
-
-.primary-btn:hover {
-    background: #3391f0;
-    transform: translateY(-2px);
-}
-
-.secondary-btn {
-    background: transparent;
-    border: 1px solid rgba(255,255,255,0.2);
-
-    color: white;
-
-    margin-top: 15px;
-}
-
-.secondary-btn:hover {
-    background: rgba(255,255,255,0.08);
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--field-line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
 }
 
 ::placeholder {
-    color: rgba(255,255,255,0.6);
+    color: #667188;
+    opacity: 1;
 }
 
+button {
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
 
+input:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
 
+.primary-btn {
+    background: var(--accent);
+    color: white;
+}
+
+.primary-btn:hover {
+    background: var(--accent-dark);
+}
+
+.secondary-btn,
+.logout-btn {
+    background: var(--surface);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+.secondary-btn:hover,
+.logout-btn:hover {
+    background: var(--field);
+    border-color: var(--field-line);
+}
+
+.danger-btn {
+    background: var(--surface);
+    border-color: var(--line);
+    color: var(--danger);
+}
+
+.danger-btn:hover {
+    background: var(--danger-soft);
+    border-color: var(--danger);
+}
+
+/* Navigation */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    padding: 0 max(20px, calc((100% - 1040px) / 2));
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+
+.logo {
+    padding: 12px 0;
+    color: var(--accent);
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.nav-links {
+    display: flex;
+    gap: 4px;
+}
+
+.nav-btn {
+    min-height: 56px;
+    padding: 0 14px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink-soft);
+}
+
+.nav-btn:hover {
+    color: var(--ink);
+    border-bottom-color: var(--line);
+}
+
+.nav-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.nav-btn:focus-visible {
+    outline-offset: -3px;
+}
+
+/* Page layout and cards */
+
+.main-content {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 32px 20px 56px;
+}
+
+.card,
+.demo-card,
+.dashboard-card,
+.stats-card,
+.practice-card,
+.lesson-card,
+.lesson-list-card,
+.lesson-header-card {
+    min-width: 0;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+/* Lists of lessons and words. The rows are created in lessons.js and vocab.js. */
+
+#lessons-list,
+#vocab-list {
+    margin-top: 12px;
+    list-style: none;
+}
+
+#lessons-list li,
+#vocab-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* !important is needed because the scripts set inline margins on these buttons */
+#lessons-list button,
+#vocab-list button {
+    flex: none;
+    min-height: 40px;
+    margin: 0 !important;
+    padding: 6px 12px;
+    background: var(--surface);
+    border-color: var(--line);
+    color: var(--ink);
+    font-size: 0.9rem;
+}
+
+#lessons-list button:first-of-type,
+#vocab-list button:first-of-type {
+    margin-left: auto !important;
+}
+
+/* Login and registration */
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    align-content: center;
+    justify-content: center;
+    gap: 20px;
+    min-height: 100vh;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 20px;
+}
+
+.card {
+    flex: 1 1 340px;
+    max-width: 440px;
+    padding: 32px;
+}
+
+.card form {
+    margin-top: 24px;
+}
+
+.input-group {
+    margin-bottom: 16px;
+}
+
+.card button {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.demo-card {
+    flex: 1 1 260px;
+    max-width: 440px;
+    padding: 32px;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+.demo-card p {
+    margin-top: 8px;
+}
+
+.demo-card dl {
+    margin-top: 24px;
+}
+
+.demo-card dt {
+    font-size: 0.9rem;
+}
+
+.demo-card dd {
+    margin: 4px 0 16px;
+    padding: 10px 12px;
+    background: white;
+    border-radius: var(--radius);
+    color: var(--ink);
+    font-family: Consolas, "SF Mono", Menlo, monospace;
+    font-size: 1.125rem;
+    user-select: all;
+}
+
+@media (max-width: 560px) {
+    .navbar {
+        padding: 0 12px;
+    }
+
+    .logo {
+        width: 100%;
+        padding: 10px 8px 0;
+    }
+
+    .nav-btn {
+        min-height: 48px;
+        padding: 0 10px;
+    }
+
+    .main-content {
+        padding: 20px 12px 40px;
+    }
+
+    .card,
+    .demo-card {
+        padding: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    button {
+        transition: none;
+    }
+}

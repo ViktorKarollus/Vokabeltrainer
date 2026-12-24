@@ -3,13 +3,24 @@ from flask import request, jsonify, session
 from backend.database.vocab import set_phase, add_vocab, delete_vocab
 from backend.database.lesson import get_vocabularies_of_lesson, add_lesson, delete_lesson
 from backend.database.user import add_user, get_user_lessons
+from backend.database.starter import add_starter_lesson
 from backend.logic.vocab_stats import get_vocab_stats
 vocab_routes = Blueprint('vocab_routes', __name__)  # Blueprint for vocab_routes
 
-@vocab_routes.route('/vocab/answer', methods=['POST'])# Endpoint to answer a vocabulary question
-def answer_vocab_route():
+@vocab_routes.before_request# Runs before every route here: users may only read and change their own data
+def check_access():
+    # Browsers send OPTIONS requests without cookies, and new users have no session yet
+    if request.method == 'OPTIONS' or request.endpoint == 'vocab_routes.create_user_route':
+        return None
     if 'user_id' not in session:
         return jsonify({'error': 'Unauthorized'}), 401
+    username = request.view_args.get('username')
+    if username is not None and username != session['username']:
+        return jsonify({'error': 'Forbidden'}), 403
+    return None
+
+@vocab_routes.route('/vocab/answer', methods=['POST'])# Endpoint to answer a vocabulary question
+def answer_vocab_route():
     data = request.get_json()
     if not data:
         return jsonify({'error': 'No input data provided'}), 400
@@ -19,6 +30,8 @@ def answer_vocab_route():
     correct = data.get('correct')
     if not all([word_foreign, username, lesson_name, isinstance(correct, bool)]):
         return jsonify({'error': 'Invalid input'}), 400
+    if username != session['username']:# The username is in the body here, so check_access cannot see it
+        return jsonify({'error': 'Forbidden'}), 403
     vocab = set_phase(word_foreign=word_foreign, username=username, lesson_name=lesson_name, answer_bool=correct)
     if vocab is None:
         return jsonify({'error': 'Vocabulary word not found'}), 404
@@ -36,8 +49,6 @@ def get_lesson_vocab_route(username, lesson_name):
 
 @vocab_routes.route('/users/<username>/lessons', methods=['POST'])# Create a new lesson for a user
 def create_lesson_route(username):
-    if 'user_id' not in session:
-        return jsonify({'error': 'Unauthorized'}), 401
     data= request.get_json()
     if data is None:
         return jsonify({'error': 'No input data provided'}), 400
@@ -51,8 +62,6 @@ def create_lesson_route(username):
 
 @vocab_routes.route('/users/<username>/lessons/<lesson_name>/vocab', methods=['POST']) # Add vocabulary to a lesson
 def add_vocab_to_lesson_route(username, lesson_name):
-    if 'user_id' not in session:
-        return jsonify({'error': 'Unauthorized'}), 401
     data = request.get_json()
     if data is None:
         return jsonify({'error': 'No input data provided'}), 400
@@ -81,6 +90,7 @@ def create_user_route():
     user = add_user(username, password)
     if user is None:
         return jsonify({'error': 'User already exists'}), 409
+    add_starter_lesson(user.username)
     session['user_id'] = user.id
     session['username'] = user.username
     return jsonify({"username": user.username, "rank": user.rank}), 201
@@ -97,8 +107,6 @@ def get_user_lessons_route(username):
 
 @vocab_routes.route('/users/<username>/lessons/<lesson_name>', methods=['DELETE'])# Delete a lesson for a user
 def delete_lesson_route(username, lesson_name):
-    if 'user_id' not in session:
-        return jsonify({'error': 'Unauthorized'}), 401
     lesson=delete_lesson(lesson_name, username)
     if lesson is None:
         return jsonify({'error': 'Lesson not found'}), 404
@@ -107,8 +115,6 @@ def delete_lesson_route(username, lesson_name):
 
 @vocab_routes.route('/users/<username>/lessons/<lesson_name>/vocab/<word_foreign>', methods=['DELETE'])# Delete a vocabulary word from a lesson
 def delete_vocab_route(username, lesson_name, word_foreign):
-    if 'user_id' not in session:
-        return jsonify({'error': 'Unauthorized'}), 401
     vocab=delete_vocab(word_foreign, username, lesson_name)
     if vocab is None:
         return jsonify({'error': 'Vocabulary word not found'}), 404
@@ -125,7 +131,5 @@ def get_user_stats_route(username):
 
 @vocab_routes.route('/me', methods=['GET'])# Get current logged in user
 def get_current_user_route():
-    if 'user_id' not in session:
-        return jsonify({'error': 'Unauthorized'}), 401
     user_name = session.get('username')
     return jsonify({'username': user_name}), 200

@@ -7,6 +7,9 @@ The application allows users to manage lessons and vocabulary, practice words us
 
 ## Live Demo
 https://vokabeltrainer.karollusvik.de
+
+Test account: username `test`, password `test`
+
 ---
 
 ## Key Concepts
@@ -28,6 +31,7 @@ https://vokabeltrainer.karollusvik.de
 * Session-based authentication
 * Login and logout functionality
 * Secure password hashing using Werkzeug
+* New accounts start with an example lesson of ten words
 
 ### Lesson Management
 
@@ -58,7 +62,7 @@ https://vokabeltrainer.karollusvik.de
 ### Security
 
 * Session-based authentication
-* Protected write operations (POST / DELETE)
+* Users can only read and change their own lessons, vocabulary and statistics
 * Passwords stored as secure hashes
 
 ### Testing

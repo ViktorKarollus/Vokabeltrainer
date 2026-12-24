@@ -5,6 +5,7 @@ from backend.routes.vocab_routes import vocab_routes
 from backend.database.db import db
 import os
 from backend.database.user import User
+from backend.database.starter import add_starter_lesson
 from werkzeug.security import generate_password_hash
 from dotenv import load_dotenv
 import time
@@ -57,6 +58,7 @@ def create_test_user():
         db.session.add(user)
         db.session.commit()
         print("Test user created")
+    add_starter_lesson("test")  # Runs on every start, because visitors share this account and may delete words
 
 
 with app.app_context():
