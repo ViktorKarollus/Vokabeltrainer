@@ -5,11 +5,24 @@
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     grid-template-areas:
+        "guide   guide"
         "lessons practice"
         "new     practice";
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto 1fr;
     gap: 20px;
     align-items: start;
+}
+
+.guide-card {
+    grid-area: guide;
+    padding: 20px 24px;
+    background: var(--accent-soft);
+    border-radius: 12px;
+}
+
+.guide-card ol {
+    margin-top: 8px;
+    padding-left: 20px;
 }
 
 .lesson-list-card {
@@ -122,6 +135,7 @@
     .practice-layout {
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas:
+            "guide"
             "lessons"
             "practice"
             "new";
